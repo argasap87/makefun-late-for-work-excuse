@@ -27,6 +27,11 @@ if (ENTRY.length < 1 || ENTRY.length > MAX_CHARS) {
 if (ENTRY.includes("\n") || ENTRY.includes("\r")) {
   throw new Error("entry must be a single line");
 }
+// No padding: a leading/trailing space would count toward the gate
+// without the judge ever seeing it, so a padded line is refused.
+if (ENTRY !== ENTRY.trim()) {
+  throw new Error("entry must not start or end with whitespace");
+}
 if (ENTRY.trim().split(/\s+/).length < 2) {
   throw new Error("entry must be a line of text");
 }
