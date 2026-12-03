@@ -24,6 +24,9 @@ const ENTRY = `Sorry I'm late - my landlord changed the front door code to a sli
 if (ENTRY.length < 1 || ENTRY.length > MAX_CHARS) {
   throw new Error(`entry is ${ENTRY.length} chars, gate needs 1-${MAX_CHARS}`);
 }
+if (ENTRY.includes("\n") || ENTRY.includes("\r")) {
+  throw new Error("entry must be a single line");
+}
 if (ENTRY.trim().split(/\s+/).length < 2) {
   throw new Error("entry must be a line of text");
 }
